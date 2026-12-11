@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FloodRadar — تقرير المشروع والنتائج</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Arial", sans-serif;
+    color: #1f2933; font-size: 11.2pt; line-height: 1.75;
+    margin: 0; padding: 0; background: #fff;
+  }
+  h1, h2, h3 { color: #0b4f4a; margin: 0; font-weight: 700; }
+  h2 {
+    font-size: 16pt; margin: 22px 0 10px; padding-bottom: 5px;
+    border-bottom: 2.5px solid #14b8a6;
+  }
+  h3 { font-size: 12.5pt; margin: 16px 0 6px; color: #115e59; }
+  p { margin: 6px 0; text-align: justify; }
+  ul, ol { margin: 6px 0 6px 0; padding-right: 20px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 10.2pt; page-break-inside: avoid; }
+  th { background: #0f766e; color: #fff; padding: 7px 8px; text-align: right; font-weight: 600; }
+  td { padding: 6px 8px; border-bottom: 1px solid #d7e3e0; }
+  tbody tr:nth-child(even) { background: #f2faf8; }
+  .num { font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+  .cover { text-align: center; padding-top: 28mm; page-break-after: always; }
+  .cover .badge {
+    display: inline-block; background: #0f766e; color: #fff; padding: 6px 18px;
+    border-radius: 30px; font-size: 11pt; letter-spacing: .5px;
+  }
+  .cover h1 { font-size: 30pt; margin: 18px 0 6px; color: #0b4f4a; }
+  .cover .sub { font-size: 13.5pt; color: #475569; margin-bottom: 26px; }
+  .cover .meta { display: inline-block; text-align: right; font-size: 11pt; color: #334155; line-height: 2; }
+  .cover .meta b { color: #0b4f4a; }
+  .rule { height: 5px; width: 90px; background: #14b8a6; border-radius: 4px; margin: 16px auto 26px; }
+  .cards { display: flex; gap: 10px; margin: 12px 0 18px; page-break-inside: avoid; }
+  .card {
+    flex: 1; border: 1px solid #cfe4e0; border-radius: 10px; padding: 12px 10px;
+    text-align: center; background: #f8fdfc;
+  }
+  .card .v { font-size: 19pt; font-weight: 700; color: #0f766e; font-variant-numeric: tabular-nums; }
+  .card .l { font-size: 9.6pt; color: #52606d; margin-top: 2px; }
+  .note {
+    background: #fff8e6; border-right: 5px solid #f0b429; border-radius: 6px;
+    padding: 9px 12px; margin: 10px 0; font-size: 10.4pt; page-break-inside: avoid;
+  }
+  .ok { background: #eefaf4; border-right-color: #12b76a; }
+  .danger { background: #fdf0ef; border-right-color: #e0483d; }
+  .kbd { background: #eef2f6; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 6px; font-family: Consolas, monospace; font-size: 9.6pt; direction: ltr; display: inline-block; }
+  figure { margin: 12px 0; page-break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 95mm; border: 1px solid #dbe4e2; border-radius: 8px; }
+  figcaption { font-size: 9.4pt; color: #52606d; margin-top: 5px; }
+  .two { display: flex; gap: 10px; page-break-inside: avoid; }
+  .two figure { flex: 1; }
+  .toc { background: #f6faf9; border: 1px solid #d7e3e0; border-radius: 10px; padding: 14px 18px; page-break-inside: avoid; }
+  .toc ol { margin: 0; }
+  .url { direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 9.8pt; background: #f1f5f9; padding: 8px 10px; border-radius: 6px; word-break: break-all; }
+  .small { font-size: 9.8pt; color: #52606d; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ================= الغلاف ================= -->
+<div class="cover">
+  <div class="badge">DEPI — Data Science &amp; AI</div>
+  <h1>FloodRadar</h1>
+  <div class="sub">نظام متكامل للتنبؤ بمخاطر الفيضان في مصر<br>رؤية حاسوبية + معالجة لغة عربية + تعلّم آلي</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <b>إعداد:</b> يوستينا باسـم<br>
+    <b>المشروع:</b> FloodRadar — تحليل وتصنيف ومخاطر الفيضان<br>
+    <b>التاريخ:</b> 11 ديسمبر 2026<br>
+    <b>البيئة:</b> Python 3.13 · Windows · CPU<br>
+    <b>المستودع:</b> GitHub (Public)
+  </div>
+  <div style="margin-top:22mm" class="url">https://github.com/youstinabassim97-netizen/FloodRadar_GitHub_Upload</div>
+</div>
+
+<!-- ================= المحتوى ================= -->
+<div class="toc">
+  <h3 style="margin-top:0">محتويات التقرير</h3>
+  <ol>
+    <li>ملخص تنفيذي</li>
+    <li>وصف المشروع ومكوناته</li>
+    <li>البيانات المستخدمة</li>
+    <li>الجزء الأول: التعلّم الآلي (مخاطر الفيضان)</li>
+    <li>الجزء الثاني: معالجة اللغة العربية (تصنيف الأخبار)</li>
+    <li>الجزء الثالث: الرؤية الحاسوبية (Sentinel-1)</li>
+    <li>صفحة <span dir="ltr">/accuracy</span> في التطبيق</li>
+    <li>تشغيل المشروع محليًا</li>
+    <li>هيكل الملفات على GitHub</li>
+    <li>القيود والخطوات المستقبلية</li>
+  </ol>
+</div>
+
+<h2>1) ملخص تنفيذي</h2>
+<p>
+FloodRadar مشروع يجمع ثلاث قدرات في نظام واحد: (أ) خريطة مخاطر فيضان على مستوى جمهورية مصر العربية
+بدقة 1 كم، (ب) تصنيف العناوين الإخبارية العربية إلى حدث/تحذير/تحليل/أخرى، (ج) تحليل صور رادار
+Sentinel-1 لاستخراج مساحات المياه أثناء حدث فعلي (شرم الشيخ، نوفمبر 2023). المشروع مبني في صورة
+<b>تطبيق ويب</b> + <b>ثلاثة نوتبوكات علمية</b> تم تنفيذها بالكامل على الجهاز.
+</p>
+
+<div class="cards">
+  <div class="card"><div class="v">0.8381</div><div class="l">AUC — خريطة المخاطر<br>(Blend v3)</div></div>
+  <div class="card"><div class="v">0.733</div><div class="l">Accuracy — NLP<br>(Macro-F1 0.646)</div></div>
+  <div class="card"><div class="v">0.875</div><div class="l">CNN + Augmentation<br>(CV)</div></div>
+  <div class="card"><div class="v">0.6357</div><div class="l">LightUNet IoU<br>(Sen1Floods11 test)</div></div>
+</div>
+
+<table>
+  <thead><tr><th>المكوّن</th><th>النوتبوك</th><th class="num">مدة التنفيذ</th><th class="num">الخلايا</th><th>النتيجة الأساسية</th></tr></thead>
+  <tbody>
+    <tr><td>مخاطر الفيضان (ML)</td><td dir="ltr">FloodRadar_1_ML_risk_map</td><td class="num">23.2 د</td><td class="num">27/27</td><td>AUC 0.7309 (CV 0.735 ± 0.096)</td></tr>
+    <tr><td>تصنيف الأخبار (NLP)</td><td dir="ltr">FloodRadar_2_NLP_news</td><td class="num">3.3 د</td><td class="num">22/22</td><td>Accuracy 0.733 / F1 0.646</td></tr>
+    <tr><td>رادار الفيضان (CV)</td><td dir="ltr">FloodRadar_3_CV_sentinel1</td><td class="num">6.2 د</td><td class="num">18/18</td><td>CNN+Aug 0.875</td></tr>
+  </tbody>
+</table>
+
+<h2>2) وصف المشروع ومكوناته</h2>
+<h3>2.1 التطبيق (Web App)</h3>
+<p>
+تطبيق <span dir="ltr">FastAPI</span> بواجهة عربية خفيفة، وفيه صفحة <span dir="ltr">/accuracy</span>
+تعرض مقاييس الأداء الرسمية للموديلات، وصفحة خريطة تفاعلية للمخاطر، وشاشة تحليل الأخبار.
+</p>
+<h3>2.2 النوتبوكات العلمية</h3>
+<ul>
+  <li><b>ML:</b> بناء خريطة مخاطر على 291,629 خلية (1 كم) عبر 72 حدث فيضان و35 موقعًا.</li>
+  <li><b>NLP:</b> تصنيف 420 عنوانًا عربيًا مُصنَّفًا يدويًا إلى أربع فئات.</li>
+  <li><b>CV:</b> معالجة صور Sentinel-1 (VV/VH) واستخراج المياه بقواعد فيزيائية + نماذج تعلّم عميق.</li>
+</ul>
+<h3>2.3 لماذا ثلاثة أجزاء؟</h3>
+<p>
+لأن الفيضان ظاهرة متعددة المصادر: <b>الأرض</b> تحدّد أين يمكن أن يتجمّع الماء (ML)، و<b>الصورة الرادارية</b>
+تُثبت أين تجمّع فعلًا (CV)، و<b>الخبر</b> يخبرنا متى وأين حدث (NLP). دمج الثلاثة يعطي صورة أوضح من أي جزء منفرد.
+</p>
+
+<h2 class="pb">3) البيانات المستخدمة</h2>
+<table>
+  <thead><tr><th>البيانات</th><th>المصدر</th><th class="num">الحجم</th><th>الاستخدام</th></tr></thead>
+  <tbody>
+    <tr><td>شبكة خلايا 1 كم</td><td>مشتقّة من DEM + WorldPop + NASA POWER + قوام التربة + الغطاء الأرضي</td><td class="num">291,629 خلية</td><td>ML — 75 فيتشر</td></tr>
+    <tr><td>أحداث فيضان</td><td>سجل أحداث مُجمَّع (1991–2024)</td><td class="num">72 حدث / 35 موقع</td><td>ML — التصنيف</td></tr>
+    <tr><td>عناوين أخبار عربية</td><td>مجمَّعة من مصادر إخبارية + تصنيف يدوي</td><td class="num">420 عنوان</td><td>NLP — 315 تدريب / 105 اختبار</td></tr>
+    <tr><td>صور Sentinel-1 GRD</td><td>STAC / AWS Open Data</td><td class="num">حدث + 4 ضوابط</td><td>CV — شرم الشيخ 2023</td></tr>
+    <tr><td>Sen1Floods11 v1.1</td><td>معيار عالمي بخرائط مائية مرجعية</td><td class="num">140/29/60</td><td>CV — تقييم LightUNet</td></tr>
+  </tbody>
+</table>
+<div class="note">
+  <b>مهم:</b> بيانات ML بُنيت على <b>أحداث تاريخية</b> لا على صور لحظية؛ لذلك النموذج يعطي
+  <b>احتمالية خطورة</b> لمكان ما، وليس تنبؤًا بموعد الفيضان.
+</div>
+
+<h2>4) الجزء الأول: التعلّم الآلي — مخاطر الفيضان</h2>
+<h3>4.1 المنهجية</h3>
+<ul>
+  <li>تقسيم <b>مكاني</b> (GroupKFold على بلوكات 0.5°) لمنع تسرّب المعلومات بين خلايا متجاورة.</li>
+  <li>75 فيتشر تغطي التضاريس، الميل، القرب من الساحل/الحدود، الشبكة المائية، التربة، الغطاء الأرضي، المطر، والكثافة السكانية.</li>
+  <li>مقارنة 9 نماذج/تراكيب، ثم <b>Blend</b> نهائي بين HGB (تضاريس) + RF (تضاريس) + HGB (كل الفيتشرز).</li>
+</ul>
+
+<h3>4.2 النتائج الرسمية (المعتمدة في التطبيق)</h3>
+<table>
+  <thead><tr><th>المقياس</th><th class="num">القيمة</th><th>التفسير</th></tr></thead>
+  <tbody>
+    <tr><td>WHOLE-GRID AUC</td><td class="num">0.8381</td><td>قدرة تمييز عالية على كل الشبكة (out-of-fold)</td></tr>
+    <tr><td>WHOLE-GRID PR-AUC</td><td class="num">0.1807</td><td>مقابل 0.0233 عشوائي = تحسّن ×7.7</td></tr>
+    <tr><td>CV AUC (5 folds)</td><td class="num">0.839 ± 0.052</td><td>استقرار عبر البلوكات المكانية</td></tr>
+    <tr><td>Nested F1</td><td class="num">0.2619</td><td>عند أفضل عتبة (0.625)</td></tr>
+    <tr><td>Brier score</td><td class="num">0.0391</td><td>احتمالات معايرة جيدًا</td></tr>
+  </tbody>
+</table>
+
+<h3>4.3 نتائج إضافات الكورس (على عيّنة التقييم)</h3>
+<table>
+  <thead><tr><th>التقنية</th><th>النتيجة</th></tr></thead>
+  <tbody>
+    <tr><td>RandomizedSearchCV (HGB)</td><td>أفضل CV AUC = <b>0.800</b> — l2=5.0، lr=0.08، leaves=127، min_samples_leaf=20</td></tr>
+    <tr><td>Pipelines (Imputer → Scaler → Model)</td><td>RF = <b>0.791</b> — LR = <b>0.747</b></td></tr>
+    <tr><td>SMOTE مقابل class_weight</td><td>فرق <b>+0.0004</b> فقط (لا فائدة تُذكر)</td></tr>
+    <tr><td>PCA(10) + HGB</td><td><b>0.758</b></td></tr>
+    <tr><td>RFE(20) + LR</td><td><b>0.672</b></td></tr>
+    <tr><td>Permutation + SHAP</td><td>أهم فيتشر: <span dir="ltr">elev_min_m</span> ثم <span dir="ltr">dist_boundary_km</span></td></tr>
+    <tr><td>Calibration (Brier)</td><td>0.1954 مقابل 0.1891 baseline → يحتاج معايرة إضافية</td></tr>
+    <tr><td>cross_val_score</td><td>HGB = <b>0.792</b></td></tr>
+  </tbody>
+</table>
+<div class="note">
+  <b>ملاحظة تفسيرية:</b> رقم <b>0.8381</b> هو الـ Blend النهائي على كل الشبكة، أما <b>0.735 / 0.800</b>
+  فهي نتائج <b>الموديلات المفردة</b> على عيّنة التقييم أثناء إضافات الكورس. كلاهما صحيح لكنهما يقيسان شيئًا مختلفًا.
+</div>
+
+<div class="two">
+  <figure><img src="notebooks/feature_map_labels_risk.png" alt="feature map"><figcaption>خريطة المخاطر النهائية (Feature Map) — 1 كم</figcaption></figure>
+  <figure><img src="results/FloodRadar_Performance_Summary.png" alt="performance"><figcaption>ملخص أداء النماذج</figcaption></figure>
+</div>
+
+<h2 class="pb">5) الجزء الثاني: معالجة اللغة العربية — تصنيف الأخبار</h2>
+<h3>5.1 المنهجية</h3>
+<ul>
+  <li>تنظيف عربي: تطبيع الحروف، إزالة التشكيل والتطويل، توحيد الألف/الياء/الهمزات.</li>
+  <li>تمثيل <b>TF-IDF</b> على مستوى الكلمة والحرف (Word + Char n-grams).</li>
+  <li>أربع فئات: <b>E</b> حدث، <b>W</b> تحذير، <b>A</b> تحليل، <b>O</b> أخرى.</li>
+  <li>تقييم على 105 عنوانًا لم تُرَ أثناء التدريب.</li>
+</ul>
+
+<h3>5.2 النتائج</h3>
+<table>
+  <thead><tr><th>النموذج / التقنية</th><th class="num">Accuracy</th><th class="num">Macro-F1</th><th>ملاحظة</th></tr></thead>
+  <tbody>
+    <tr><td>TF-IDF + Logistic Regression (الأساسي)</td><td class="num">0.733</td><td class="num">0.646</td><td>النموذج المختار في النوتبوك</td></tr>
+    <tr><td>GridSearchCV + ضبط TF-IDF</td><td class="num">0.724</td><td class="num">0.628</td><td>CV F1 = 0.740 (C=1، char min_df=1، word min_df=2، ngram (1,2))</td></tr>
+    <tr><td>Soft Ensemble (TF-IDF + Dom + LSA)</td><td class="num">0.819</td><td class="num">0.741</td><td>أفضل نتيجة — مستخدم في التطبيق</td></tr>
+    <tr><td>Word2Vec (متوسط المتجهات)</td><td class="num">—</td><td class="num">0.604</td><td>أضعف من TF-IDF</td></tr>
+    <tr><td>FastText</td><td class="num">—</td><td class="num">0.552</td><td>يتأثر بقِصر النصوص</td></tr>
+    <tr><td>TextCNN</td><td class="num">—</td><td class="num">0.613</td><td>Overfit على 315 عيّنة</td></tr>
+    <tr><td>BiLSTM</td><td class="num">—</td><td class="num">0.564</td><td>Overfit</td></tr>
+    <tr><td>BiGRU</td><td class="num">—</td><td class="num">0.532</td><td>Overfit</td></tr>
+    <tr><td>Data Augmentation</td><td class="num">0.733</td><td class="num">0.613</td><td>لم تُحسّن F1 (0.646 → 0.613)</td></tr>
+    <tr><td>NER — CAMeL-BERT</td><td class="num">—</td><td class="num">—</td><td>187 كيانًا، LOC في 90% من العناوين، 58 مطابقة للقواميس (31%)</td></tr>
+  </tbody>
+</table>
+<div class="note">
+  <b>الاستنتاج:</b> مع نصوص قصيرة (عناوين) وعدد عيّنات محدود، النماذج الكلاسيكية (TF-IDF)
+  تتفوّق على الشبكات العميقة، والـ Ensemble يعطي أفضل توازن بين الدقة والثبات.
+</div>
+
+<h2>6) الجزء الثالث: الرؤية الحاسوبية — Sentinel-1</h2>
+<h3>6.1 المنهجية</h3>
+<ul>
+  <li>حدث <b>شرم الشيخ</b>: 2023-11-01 → 2023-11-13، مع 4 فترات ضابطة (بدون فيضان) للمقارنة.</li>
+  <li>معالجة: تصحيح السبيكل (median 3/5)، تحويل إلى dB، قواعد عتبة على VV/VH.</li>
+  <li>خمس تقنيات: (1) CLAHE + Sobel/Canny، (2) K-means، (3) GLCM+HOG مع RF/SVM،
+      (4) CNN صغير + Augmentation، (5) LightUNet + Feature Maps + مقارنة مع القاعدة.</li>
+</ul>
+
+<h3>6.2 النتائج</h3>
+<table>
+  <thead><tr><th>التقنية</th><th class="num">Accuracy</th><th class="num">Macro-F1</th><th class="num">IoU</th><th>ملاحظة</th></tr></thead>
+  <tbody>
+    <tr><td>القاعدة الفيزيائية (M1 + median3)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>3.344% من الأرض (الضوابط 0.17% / 0% / 3.05% / 0.34%)</td></tr>
+    <tr><td>K-means (3 عناقيد)</td><td class="num">0.814</td><td class="num">—</td><td class="num">0.141</td><td>Dice = 0.248</td></tr>
+    <tr><td>GLCM + HOG + Random Forest</td><td class="num">0.815</td><td class="num">0.759</td><td class="num">0.475</td><td>1,213 مقطع (25.2% إيجابي)</td></tr>
+    <tr><td>GLCM + HOG + LinearSVC</td><td class="num">0.858</td><td class="num">0.839</td><td class="num">0.646</td><td>أفضل نموذج كلاسيكي</td></tr>
+    <tr><td>CNN بدون Augmentation</td><td class="num">0.868</td><td class="num">0.860</td><td class="num">0.702</td><td>—</td></tr>
+    <tr><td>CNN + Augmentation</td><td class="num">0.875</td><td class="num">0.850</td><td class="num">0.650</td><td>أعلى دقة</td></tr>
+    <tr><td>LightUNet مقابل القاعدة</td><td class="num">0.975</td><td class="num">—</td><td class="num">0.022</td><td>Domain shift من Sen1Floods11 إلى مصر</td></tr>
+  </tbody>
+</table>
+
+<div class="note danger">
+  <b>تحذير علمي مهم:</b> لا توجد <span dir="ltr">ground-truth masks</span> لحدث شرم الشيخ داخل المشروع،
+  لذلك أرقام هذا القسم تقيس <b>الاتفاق مع القاعدة الفيزيائية / weak labels</b> وليست دقة حقيقية مُتحقَّقة.
+  التقييم الحقيقي (IoU) متاح فقط على معيار <b>Sen1Floods11</b>: LightUNet = <b>0.6357</b> وF1 = <b>0.7773</b>.
+</div>
+
+<div class="two">
+  <figure><img src="notebooks/s0_sharm_el_sheikh.png" alt="sentinel"><figcaption>صورة Sentinel-1 لشرم الشيخ (قبل/بعد)</figcaption></figure>
+  <figure><img src="notebooks/cv_unet_feature_maps.png" alt="feature maps"><figcaption>Feature Maps من LightUNet</figcaption></figure>
+</div>
+
+<h2 class="pb">7) صفحة /accuracy في التطبيق</h2>
+<p>
+الصفحة تقرأ الأرقام الرسمية من ملفات <span dir="ltr">app/data/</span> ولا تتأثر بتشغيل النوتبوكات
+(لأن النوتبوكات تكتب في <span dir="ltr">notebooks/</span> فقط). تم التحقق بعد كل تشغيل من ثبات القيم:
+</p>
+<table>
+  <thead><tr><th>المفتاح</th><th class="num">القيمة</th><th>المصدر</th></tr></thead>
+  <tbody>
+    <tr><td>ML — whole_grid_auc</td><td class="num">0.8381</td><td dir="ltr">model_metrics.json</td></tr>
+    <tr><td>ML — whole_grid_pr_auc</td><td class="num">0.1807</td><td dir="ltr">model_metrics.json</td></tr>
+    <tr><td>NLP — best test accuracy</td><td class="num">0.819</td><td dir="ltr">model_metrics.json</td></tr>
+    <tr><td>CV — LightUNet test IoU</td><td class="num">0.6357</td><td dir="ltr">cv_metrics.json</td></tr>
+    <tr><td>CV — Ensemble test IoU</td><td class="num">0.6368</td><td dir="ltr">cv_metrics.json</td></tr>
+  </tbody>
+</table>
+<div class="note ok">
+  تم اختبار الصفحة محليًا: <span dir="ltr">GET /accuracy → HTTP 200</span> و
+  <span dir="ltr">GET /api/accuracy → 200</span> مع بقاء <span dir="ltr">whole_grid_auc = 0.8381</span>.
+</div>
+
+<h2>8) تشغيل المشروع محليًا</h2>
+<h3>8.1 مرة واحدة (تجهيز البيئة)</h3>
+<p><span class="kbd">cd FloodRadar</span><br>
+<span class="kbd">python -m venv .venv</span><br>
+<span class="kbd">.\.venv\Scripts\python.exe -m pip install -r requirements-notebooks.txt</span></p>
+<h3>8.2 تشغيل التطبيق</h3>
+<p><span class="kbd">run_app.bat</span> ثم فتح <span dir="ltr">http://127.0.0.1:8000</span></p>
+<h3>8.3 تشغيل النوتبوكات</h3>
+<p><span class="kbd">run_notebooks.bat</span> — أو من داخل <span dir="ltr">notebooks/</span>:
+<span class="kbd">..\.venv\Scripts\python.exe -m jupyter lab</span> ثم <b>Run All</b>.</p>
+<h3>8.4 ملاحظات التشغيل</h3>
+<ul>
+  <li><b>CV</b> يحتاج إنترنت (Sentinel-1 من STAC/AWS) وأول تشغيل يقوم بتحميل البيانات.</li>
+  <li><b>NER</b> يحمّل موديل CAMeL-BERT أول مرة (~450 MB).</li>
+  <li><b>ML</b> الأطول (~23 دقيقة) بسبب البحث العشوائي وPermutation Importance.</li>
+  <li>كل النوتبوكات تم تنفيذها فعليًا: <b>27/27</b> و<b>22/22</b> و<b>18/18</b> خلية بدون أخطاء.</li>
+</ul>
+
+<h2>9) هيكل الملفات على GitHub</h2>
+<table>
+  <thead><tr><th>المسار</th><th>المحتوى</th></tr></thead>
+  <tbody>
+    <tr><td dir="ltr">notebooks/</td><td>النوتبوكات الثلاثة منفّذة + الصور والملفات الناتجة (feature_map، cv_*.png، s1_summary.json ...)</td></tr>
+    <tr><td dir="ltr">app/</td><td>تطبيق FastAPI + الواجهات + ملفات الموديلات المستخدمة في /accuracy</td></tr>
+    <tr><td dir="ltr">data/</td><td>بيانات ML وNLP وSen1Floods11 المستخدمة في النوتبوكات</td></tr>
+    <tr><td dir="ltr">results/</td><td>ملخصات الأداء والصور المقارنة والتقارير السابقة</td></tr>
+    <tr><td dir="ltr">scripts/ · ingest/ · tests/</td><td>سكربتات مساعدة، مجمّعات البيانات، واختبارات التطبيق</td></tr>
+    <tr><td dir="ltr">FINAL_REPORT_AR.md · UPLOAD_LIST_AR.txt</td><td>التقرير النصي النهائي وقائمة الملفات المرفوعة</td></tr>
+  </tbody>
+</table>
+<div class="url">https://github.com/youstinabassim97-netizen/FloodRadar_GitHub_Upload</div>
+
+<h2>10) القيود والخطوات المستقبلية</h2>
+<h3>10.1 القيود الحالية</h3>
+<ul>
+  <li><b>CV:</b> لا توجد خرائط مائية مرجعية لحدث شرم الشيخ → الأرقام اتفاق مع القاعدة وليست دقة مطلقة.</li>
+  <li><b>NLP:</b> حجم العيّنة صغير (420 عنوانًا) والتصنيف الأولي من مُصنِّف واحد.</li>
+  <li><b>ML:</b> الاعتماد على أحداث تاريخية، وعدم معايرة الاحتمالات بشكل كامل (Brier أعلى قليلًا من الخط الأساسي).</li>
+</ul>
+<h3>10.2 الخطوات المقترحة</h3>
+<ul>
+  <li>توفير خرائط مائية مرجعية (Sen1Floods11 لأحداث مصرية أو تعليم يدوي) لحساب IoU حقيقي.</li>
+  <li>توسيع مجموعة NLP ومراجعة بشرية مزدوجة لقياس Cohen's Kappa بشكل موثوق.</li>
+  <li>ضبط معايرة الاحتمالات (Platt/Isotonic) قبل استخدام الخريطة في قرارات تشغيلية.</li>
+  <li>إضافة تحديث دوري للبيانات (NASA POWER / Sentinel-1) لأتمتة الخريطة.</li>
+</ul>
+
+<div class="note ok" style="margin-top:18px">
+  <b>الخلاصة:</b> المشروع يقدّم مسارًا كاملًا من البيانات الخام إلى تطبيق يعرض مخاطر الفيضان،
+  مدعومًا بثلاثة نوتبوكات موثّقة وقابلة لإعادة التشغيل، مع توضيح صريح لحدود كل رقم وقيود كل مصدر بيانات.
+</div>
+
+<p class="small" style="margin-top:22px; text-align:center">
+  FloodRadar — تقرير فني · 11 ديسمبر 2026
+</p>
+
+</body>
+</html>
