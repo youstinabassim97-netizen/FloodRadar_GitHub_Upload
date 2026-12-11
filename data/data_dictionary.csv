@@ -1,0 +1,61 @@
+column,description
+cell_id,integer id of the 0.01 deg grid cell (row*550+col)
+lat,cell centre latitude (WGS84)
+lon,cell centre longitude (WGS84)
+elev_mean_m,"mean elevation in cell, Copernicus GLO-30"
+elev_std_m,std of elevation inside the cell (roughness)
+elev_min_m,min elevation in cell
+elev_max_m,max elevation in cell
+slope_mean_deg,mean slope in cell (GLO-30)
+slope_max_deg,max slope in cell
+flow_acc_max_km2,"max upstream contributing area, HydroSHEDS 15s"
+flow_acc_mean_km2,mean upstream contributing area
+channel_frac,fraction of 450 m cells on a drainage line (>=20 km2)
+hand_mean_m,mean height above nearest drainage (HAND)
+hand_min_m,min HAND
+dist_channel_km,distance to nearest drainage line (km)
+twi_mean,mean topographic wetness index
+twi_max,max TWI
+spi_mean,mean stream power index
+clay_pct,"clay 0-5 cm, SoilGrids 2.0"
+sand_pct,sand 0-5 cm
+silt_pct,silt 0-5 cm
+bdod_gcm3,bulk density 0-5 cm (g/cm3)
+cfvo_pct,coarse fragments 0-5 cm
+lc_built_frac,"built-up fraction, ESA WorldCover 2021"
+lc_bare_frac,bare fraction
+lc_crop_frac,cropland fraction
+lc_shrub_frac,shrubland fraction
+lc_grass_frac,grassland fraction
+lc_tree_frac,tree cover fraction
+lc_wetland_frac,wetland fraction
+lc_mangrove_frac,mangrove fraction
+landcover_dominant,dominant WorldCover class name
+p_annual_mean,"mean annual precipitation 1991-2020 (mm), NASA POWER 0.5 deg"
+rx1day,max 1-day rainfall 1991-2020 (mm)
+rx5day,max 5-day rainfall (mm)
+r10_days,days/yr with >=10 mm
+r20_days,days/yr with >=20 mm
+r30_days,days/yr with >=30 mm
+wet_days,days/yr with >=1 mm
+sdii,mean wet-day intensity (mm/day)
+p95_wet,95th percentile of wet-day rainfall (mm)
+p99_all,99th percentile of all days (mm)
+extreme_50mm,days/yr with >=50 mm
+cdd_max,max consecutive dry days
+dist_flood_event_km,distance to nearest documented flood event (km)
+label_flood_event,1 = cell within 10 km of a documented flood event
+susceptibility_index,"physically based susceptibility score, 0-100"
+pop_2020,WorldPop 2020 1 km UN-adjusted population value for the cell
+log_pop_2020,log1p of pop_2020
+pop_mean_5km_log,log of mean population in the 5 km neighbourhood
+dist_boundary_km,"Distance to the Egypt land boundary / coast, km"
+relief_5km_m,"Elevation range (relief) in the 5 km neighbourhood, m"
+slope_mean_5km,"Mean slope in the 5 km neighbourhood, degrees"
+flow_max_3km_log,log of maximum flow accumulation within 3 km
+p_annual_21_24,Mean annual rainfall 2021-2024 (NASA POWER)
+rx1day_21_24,Max 1-day rainfall 2021-2024 (NASA POWER)
+rx5day_21_24,Max 5-day rainfall 2021-2024 (NASA POWER)
+r10_21_24,"Days with rainfall >= 10 mm, 2021-2024 (NASA POWER)"
+rain_node_lat,Latitude of the NASA POWER grid node whose rainfall the cell uses
+rain_node_lon,Longitude of the NASA POWER grid node whose rainfall the cell uses

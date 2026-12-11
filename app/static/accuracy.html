@@ -1,0 +1,86 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloodRadar · الدقة</title><link rel="stylesheet" href="/static/style.css?v=8"></head><body>
+<header><h1 class="brand">
+ <span class="logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="frDrop" x1="8" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#2f95a3"/><stop offset="1" stop-color="#2f6188"/></linearGradient></defs><path d="M24 4C24 4 8 20 8 30a16 16 0 0 0 32 0C40 20 24 4 24 4Z" fill="url(#frDrop)"/><path d="M13 33l6-9 4 5 3-4 6 8" stroke="#f5efe8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 36c3-1.5 7-1.5 12 0" stroke="#8fcbd3" stroke-width="2" stroke-linecap="round"/></svg></span>
+ <span class="brandtxt"><span>Flood<span class="accent">Radar</span></span><small>الدقة والحدود</small></span>
+</h1><nav><a href="/">لوحة التحكم</a><a href="/accuracy" class="on">الدقة والحدود</a></nav></header>
+<div class="page" id="p">تحميل…</div>
+<script>
+const f=x=>x==null||x===''?'-':x;
+const bar=(val,max,cls='')=>`<div class="barwrap"><div class="bartrack"><div class="barfill ${cls}" style="width:${Math.max(0,Math.min(100,(val/max)*100)).toFixed(1)}%"></div></div><span>${val}</span></div>`;
+fetch('/api/accuracy').then(r=>r.json()).then(a=>{
+const m=a.ml,n=a.nlp,cv=a.cv,cm=a.cv_methods||[],cb=a.cv_bench||{};
+const aeGain=(m.autoencoder&&m.autoencoder.gain_by_model)||{};
+const gain=name=>{const k=Object.keys(aeGain).find(k=>k.toLowerCase().includes(name.toLowerCase()));return k==null?null:aeGain[k];};
+const gfmt=v=>v==null?'-':(v>0?'+':'')+v;
+const fi=m.feature_importance||null;
+let fiHtml='';
+if(fi){
+ const gd=fi.group_permutation_auc_drop||[], rf=fi.top_rf_terrain_features||[];
+ const maxDrop=Math.max(...gd.map(x=>Math.max(0,x.auc_drop_mean)),0.01);
+ const maxRf=Math.max(...rf.map(x=>x.importance),0.01);
+ fiHtml=`<div class="xai-grid">
+  <div class="xai-box"><h3>تفسير النموذج (XAI): أهمية المجموعات مكانيًا (AUC Drop)</h3>
+   <table><tr><th>المجموعة الفيزيائية</th><th>النقص في AUC</th></tr>
+   ${gd.map(g=>`<tr><td>${g.group}</td><td>${bar(Math.max(0,g.auc_drop_mean).toFixed(4),maxDrop,'good')}</td></tr>`).join('')}
+   </table><div class="sub">التضاريس والارتفاع ثم التربة والنفاذية تقودان الإشارة؛ أمطار NASA POWER الخشنة (0.5°) أثرها الهامشي صغير، ولذا أُضيف Open-Meteo (10 كم) كطبقة حية.</div></div>
+  <div class="xai-box"><h3>أهم 10 ميزات في Random Forest (التضاريس والتربة)</h3>
+   <table><tr><th>الميزة</th><th>الأهمية النسبية</th></tr>
+   ${rf.map(r=>`<tr><td><code>${r.feature}</code></td><td>${bar(r.importance.toFixed(4),maxRf)}</td></tr>`).join('')}
+   </table></div>
+ </div>`;
+}
+let mlHtml;
+if(m.chosen_model){
+ const ab=m.ablation_hgb, ae=m.autoencoder;
+ mlHtml=`<div class="sub">تقييم بتقسيم مكاني: خلايا 0.5° كاملة تُحجب عن التدريب (5 طيات). لا يُستخدم خط العرض/الطول. الموديل المختار: <b>${m.chosen_model}</b></div>
+ <table><tr><th>المقياس</th><th>القيمة</th></tr>
+ <tr><td>AUC متوسط الطيات ± الانحراف (عينة: كل الإيجابيات + 20 ألف خلفية)</td><td><b>${m.fold_auc_mean} ± ${m.fold_auc_sd}</b></td></tr>
+ <tr><td>PR-AUC متوسط الطيات</td><td>${m.fold_pr_auc_mean}</td></tr>
+ <tr><td>AUC على كل الشبكة (${m.n_cells.toLocaleString()} خلية)</td><td>${m.whole_grid_auc}</td></tr>
+ <tr><td>PR-AUC على كل الشبكة (النسبة الأساسية ${(m.base_rate*100).toFixed(2)}%)</td><td>${m.whole_grid_pr_auc}</td></tr>
+ <tr><td>اختبار خلط التسميات (يجب أن يكون ≈ 0.5)</td><td>${ab.shuffled_labels_auc}</td></tr>
+ <tr><td>بإضافة إحداثيات عقدة المطر (تسريب، لا يُستخدم)</td><td>${ab.with_rain_node_coords_auc} مقابل ${ab.without_auc} بدونها</td></tr></table>
+ <table><tr><th>الموديل</th><th>النسخة</th><th>AUC (مقارنة بصرية)</th><th>±</th></tr>${m.all_models.map(x=>`<tr><td>${x.model}</td><td>${x.variant}</td><td>${bar(x.auc,1.0,x.model.includes('Blend')?'good':'')}</td><td>${x.sd}</td></tr>`).join('')}</table>
+ ${fiHtml}
+ <div class="warn">الانحراف الكبير بين الطيات (±${m.fold_auc_sd}) يعني أن الدقة تختلف كثيرًا من منطقة لأخرى. الـ autoencoder أعاد بناء السمات جيدًا (R² = ${ae.recon_r2_unseen_blocks}) لكنه لم يحسّن أي موديل: الفارق في AUC للتدرج المعزز ${gfmt(gain('Gradient'))} وللانحدار اللوجستي ${gfmt(gain('Logistic'))} (السالب = أسوأ). لذلك هو للتعليم فقط وغير مُصدَّر.</div>`;
+}else{
+ mlHtml=`<table><tr><td>AUC</td><td>${m.ablation.without_rain_node_latlon.auc}</td></tr></table>`;
+}
+const hc=n.human_check;
+let cmHtml='';
+if(hc&&hc.confusion_matrix){
+ const lbls=hc.labels||['E','W','A','O'];
+ const namesAr={E:'E (حدث)',W:'W (تحذير)',A:'A (تحليل)',O:'O (أخرى)'};
+ cmHtml=`<div class="xai-box" style="margin-top:10px"><h3>مصفوفة الارتباك للمراجعة البشرية (100 عنوان: الصف = AI الذهبي · العمود = الإنسان)</h3>
+  <table class="cmtable"><tr><th>AI \\ الإنسان</th>${lbls.map(l=>`<th>${namesAr[l]||l}</th>`).join('')}</tr>
+  ${hc.confusion_matrix.map((row,i)=>`<tr><th>${namesAr[lbls[i]]||lbls[i]}</th>${row.map((v,j)=>`<td class="${i===j?'cmdiag':''}">${v}</td>`).join('')}</tr>`).join('')}
+  </table></div>`;
+}
+p.innerHTML=`
+<div class="card"><h2>1) نموذج خريطة الخطورة (ML)</h2>${mlHtml}
+<div class="warn">الأحداث مسجلة كنقاط مع نطاق (buffer) وليس كمساحات فيضان حقيقية، فالرقم يقيس التوافق مع مواقع السيول المسجلة وليس دقة التنبؤ بسيل قادم. ${m.n_events||72} حدثًا عبر ${m.n_places||35} موقعًا فقط. الخريطة ثابتة (قابلية)، وليست توقعًا.</div></div><br>
+<div class="card"><h2>2) رؤية الأقمار الصناعية (CV)</h2>
+<div class="sub">كشف تغيّر Sentinel-1. لا توجد حدود فيضان مرجعية، فلا يوجد رقم دقة (IoU/F1). الفحص الوحيد: هل يُعلّم مساحة أكبر بكثير بعد سيل حقيقي مقارنة بفترات جافة.</div>
+<div class="sub">الجدول الأول: كشف التغيّر على مواقع مصرية حقيقية (لا توجد حدود مرجعية، فالفحص هو نسبة الحدث إلى الفترات الجافة). الجدول التالي: اختبار مرجعي عالمي بأرقام دقة.</div><table><tr><th>الموقع</th><th>مساحة مُعلَّمة (حدث)</th><th>فترة جافة</th><th>النسبة</th></tr>
+${cv.map(c=>`<tr><td>${c.site}</td><td>${c.flood_pct}%</td><td>${f(c.control_pct)}${c.control_note?' ('+c.control_note+')':''}</td><td>${f(c.ratio)}</td></tr>`).join('')}</table>
+${cm.length?`<table><tr><th>تنعيم</th><th>الطريقة</th><th>حدث %</th><th>أقصى فترة جافة %</th><th>النسبة</th></tr>${cm.map(x=>`<tr><td>${x.speckle}</td><td>${x.method}</td><td>${x.event_pct}</td><td>${x.control_max}</td><td>${x.ratio_vs_max_control}</td></tr>`).join('')}</table>`:''}
+${cb.pixel_test_iou?`<div class="sub">اختبار مستقل على Sen1Floods11 (بيانات عالمية بحدود مرسومة يدويًا، وليست مصر): ${cb.n_test} مقطعًا (128×128) لم تُرَ في التدريب، ومن أحداث ومناطق أخرى. المهمة: تحديد كل بكسل ماء. أفضل موديل: <b>${cb.best_pixel_model}</b>.</div>
+<table><tr><th>الطريقة</th><th>IoU (مقارنة بصرية)</th></tr>
+<tr><td>عتبة VV ثابتة (${cb.threshold_dB} dB)</td><td>${bar(cb.pixel_test_iou_threshold,1.0,'warnb')}</td></tr>
+${cb.pixel_test_iou_logreg_scratch!=null?`<tr><td>انحدار لوجستي مكتوب من الصفر</td><td>${bar(cb.pixel_test_iou_logreg_scratch,1.0)}</td></tr>`:''}
+${Object.entries(cb.pixel_test_iou||{}).map(([k,v])=>`<tr><td>${k}</td><td>${bar(v,1.0,k===cb.best_pixel_model?'good':'')}</td></tr>`).join('')}</table>
+<div class="sub">الرقم ${f(cb.pixel_test_iou[cb.best_pixel_model])} مجموع على كل بكسلات الاختبار؛ متوسط المقاطع منفردة ≈ ${f(cb.best_pixel_macro_iou)} لأن مقاطع كثيرة فيها ماء قليل جدًا. فحص المقطع (هل يحتوي ماء أصلًا) بشبكة تلافيفية من الصفر: دقة ${cb.cnn_patch_test_acc} وAUC ${cb.cnn_patch_test_auc}. ولو قُسمت البكسلات عشوائيًا بدل تقسيم المقاطع لقفز AUC إلى ${f(cb.random_pixel_split_auc)}، وهذا هو التسريب الذي نتجنبه.</div>`:''}
+<div class="warn">حدث حقيقي واحد فقط (شرم الشيخ، نوفمبر 2023)، فاختيار الطريقة دليل ضعيف. إعادة الزيارة كل 6-12 يومًا والسيل ينتهي خلال ساعات. لا يصلح كمنتج بدون بيانات مرجعية (مثل Sen1Floods11).</div></div><br>
+<div class="card"><h2>3) تصنيف الأخبار (NLP)</h2>
+<div class="sub">حدث / تحذير / تحليل / أخرى. ${n.n_gold} عنوانًا، ${n.n_train} تدريب و${n.n_test} اختبار محجوز لم يُستخدم في التدريب أو الضبط.${hc?` المراجعة البشرية: تم فحص ${hc.n_evaluated} من ${hc.n_sample} عنوانًا يدويًا، بنسبة تطابق ${(hc.raw_agreement*100).toFixed(1)}% ومعامل Cohen's kappa = <b>${hc.cohens_kappa}</b>.`:` ${n.annotator}.`}</div>
+${hc?`<table><tr><th>المراجعة البشرية (عينة ${hc.n_evaluated} عنوانًا)</th><th>القيمة</th></tr>
+<tr><td>نسبة التطابق المباشر مع تسمية الذكاء الاصطناعي</td><td>${(hc.raw_agreement*100).toFixed(1)}% (${hc.raw_agreement})</td></tr>
+<tr><td>معامل التوافق (Cohen's kappa)</td><td><b>${hc.cohens_kappa}</b> (توافق جيد: Substantial)</td></tr>
+<tr><td>F1 لكل فئة (E / W / A / O)</td><td>E: ${hc.per_class_f1.E} | W: ${hc.per_class_f1.W} | A: ${hc.per_class_f1.A} | O: ${hc.per_class_f1.O}</td></tr></table>${cmHtml}`:''}
+<table><tr><th>الاختبار المحجوز (105)</th><th>الدقة (مقارنة بصرية)</th><th>مجال 95%</th><th>Macro-F1</th></tr>
+${n.test.map(t=>`<tr><td>${t.model}</td><td>${bar(t.test_acc,1.0,t.model.includes('Ensemble')?'good':'warnb')}</td><td>${t.acc_95ci[0]}-${t.acc_95ci[1]}</td><td>${t.test_macroF1}</td></tr>`).join('')}</table>
+<table><tr><th>تحقق متقاطع على التدريب</th><th>الدقة</th><th>Macro-F1</th></tr>
+${n.rows.map(r=>`<tr><td>${r.method}</td><td>${r.cv_acc.toFixed(3)}</td><td>${r.cv_macroF1.toFixed(3)}</td></tr>`).join('')}</table>
+<div class="warn">${hc?`أصل التسميات لـ ${n.n_gold} عنوانًا من وكيل الذكاء الاصطناعي، وتم التحقق البشري على عينة ${hc.n_evaluated} عنوانًا (kappa = ${hc.cohens_kappa}). الفئتان الأضعف اتفاقًا هما "تحليل" (F1=${hc.per_class_f1.A}) و"تحذير" (F1=${hc.per_class_f1.W}).`:`كل التسميات من مُسمٍّ واحد هو وكيل الذكاء الاصطناعي الذي بنى المشروع، ولم يراجعها إنسان بعد. فئة "تحليل" نادرة وضعيفة.`} استخراج المكان بقاعدة قاموس: 0.89 على 109 عنوانًا (العناوين التي لا تذكر مكانًا لم تُحتسب). لم يُجرَّب Arabic BERT.</div></div>`})
+</script></body></html>

@@ -1,0 +1,9 @@
+services:
+  floodradar:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["floodradar_state:/state"]
+    restart: unless-stopped
+volumes:
+  floodradar_state:

@@ -1,0 +1,89 @@
+{
+ "task": "Arabic flood headline type: E event, W warning, A analysis, O other",
+ "annotator": "single AI annotator on 420 gold rows; 100-row human check completed (agreement 0.770, Cohen's kappa 0.646)",
+ "human_check": {
+  "n_sample": 100,
+  "n_evaluated": 100,
+  "raw_agreement": 0.77,
+  "cohens_kappa": 0.646,
+  "sample_file": "human_check_sample.csv",
+  "per_class_f1": {
+   "E": 0.86,
+   "W": 0.56,
+   "A": 0.4,
+   "O": 0.84
+  },
+  "labels": ["E", "W", "A", "O"],
+  "confusion_matrix": [
+   [43, 4, 1, 0],
+   [3, 7, 2, 1],
+   [3, 1, 4, 3],
+   [3, 0, 2, 23]
+  ]
+ },
+ "n_gold": 420,
+ "n_train": 315,
+ "n_test": 105,
+ "chosen": "TF-IDF + Dom + LSA Soft Ensemble",
+ "test": [
+  {
+   "model": "Rules (keyword dictionary)",
+   "test_acc": 0.571,
+   "acc_95ci": [
+    0.476,
+    0.667
+   ],
+   "test_macroF1": 0.539,
+   "f1_95ci": [
+    0.425,
+    0.631
+   ]
+  },
+  {
+   "model": "TF-IDF + Dom + LSA Soft Ensemble",
+   "test_acc": 0.819,
+   "acc_95ci": [
+    0.743,
+    0.886
+   ],
+   "test_macroF1": 0.741,
+   "f1_95ci": [
+    0.615,
+    0.841
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "method": "TF-IDF + Dom + LSA Soft Ensemble",
+   "cv_acc": 0.781,
+   "cv_macroF1": 0.701
+  },
+  {
+   "method": "TF-IDF + Dom Logistic Regression",
+   "cv_acc": 0.776,
+   "cv_macroF1": 0.694
+  },
+  {
+   "method": "TF-IDF + Linear SVM (baseline)",
+   "cv_acc": 0.774,
+   "cv_macroF1": 0.665
+  },
+  {
+   "method": "TF-IDF + Complement NB",
+   "cv_acc": 0.751,
+   "cv_macroF1": 0.611
+  },
+  {
+   "method": "TF-IDF + Random Forest",
+   "cv_acc": 0.742,
+   "cv_macroF1": 0.565
+  },
+  {
+   "method": "Rules (keyword dictionary)",
+   "cv_acc": 0.454,
+   "cv_macroF1": 0.431
+  }
+ ],
+ "machine_labels_used": false
+}

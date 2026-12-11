@@ -1,0 +1,14 @@
+-r requirements.txt
+jupyterlab
+nbconvert
+ipykernel
+matplotlib
+scipy
+rasterio        # CV notebook (Sentinel-1)
+torch           # CV notebook (LightUNet) + NLP (LSTM/GRU/CNN)
+httpx           # for running the app tests
+gensim          # NLP additions (Word2Vec / FastText)
+transformers    # NLP additions (NER - CAMeL-BERT)
+shap            # ML additions (SHAP summary)
+imbalanced-learn  # ML additions (SMOTE)
+scikit-image    # CV additions (CLAHE / Canny / GLCM / HOG)

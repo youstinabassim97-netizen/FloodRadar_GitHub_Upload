@@ -1,0 +1,11 @@
+[
+ {
+  "site": "Sharm El Sheikh",
+  "flood_pct": 3.344,
+  "days_after": 2,
+  "control_pct": 0.889,
+  "control_note": "mean of 4 dry controls (max 3.048%)",
+  "ratio": 3.8,
+  "method": "M1 rule, speckle median3"
+ }
+]

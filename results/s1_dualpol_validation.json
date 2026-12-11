@@ -1,0 +1,57 @@
+{
+ "Sharm El Sheikh": {
+  "lag_days": 2,
+  "pre": "2023-11-01T03:37:44",
+  "post": "2023-11-13T03:37:44",
+  "water_px": 19519,
+  "pct_of_land": 1.793,
+  "water_near_channel_500m": 100.0,
+  "base_near_channel_500m": 100.0,
+  "water_hand_lt5": 100.0,
+  "base_hand_lt5": 100.0,
+  "pre_id": "S1A_IW_GRDH_1SDV_20231101T033731_20231101T033756_051018_0626D2",
+  "post_id": "S1A_IW_GRDH_1SDV_20231113T033731_20231113T033756_051193_062CD7"
+ },
+ "Hurghada": {
+  "lag_days": 0,
+  "pre": "2016-10-17T15:47:27",
+  "post": "2016-10-29T15:47:27",
+  "water_px": 143,
+  "pct_of_land": 0.013,
+  "water_near_channel_500m": 100.0,
+  "base_near_channel_500m": 77.8,
+  "water_hand_lt5": 100.0,
+  "base_hand_lt5": 95.6,
+  "pre_id": "S1A_IW_GRDH_1SDV_20161017T154712_20161017T154741_013532_015A6C",
+  "post_id": "S1A_IW_GRDH_1SDV_20161029T154713_20161029T154742_013707_015FCD"
+ },
+ "Ras Gharib": {
+  "lag_days": 0,
+  "pre": "2016-10-23T15:47:12",
+  "post": "2016-10-29T15:47:54",
+  "water_px": 103,
+  "pct_of_land": 0.01,
+  "water_near_channel_500m": 0.0,
+  "base_near_channel_500m": 47.4,
+  "water_hand_lt5": 0.0,
+  "base_hand_lt5": 83.7,
+  "pre_id": "S1B_IW_GRDH_1SDV_20161023T154700_20161023T154725_002636_004742",
+  "post_id": "S1A_IW_GRDH_1SDV_20161029T154742_20161029T154807_013707_015FCD"
+ },
+ "Marsa Alam": {
+  "lag_days": 2,
+  "pre": "2019-10-14T15:47:15",
+  "post": "2019-10-26T15:47:15",
+  "water_px": 0,
+  "pct_of_land": 0.0,
+  "water_near_channel_500m": null,
+  "base_near_channel_500m": 63.1,
+  "water_hand_lt5": null,
+  "base_hand_lt5": 92.7,
+  "pre_id": "S1A_IW_GRDH_1SDV_20191014T154701_20191014T154730_029457_0359DE",
+  "post_id": "S1A_IW_GRDH_1SDV_20191026T154701_20191026T154730_029632_035FDD"
+ },
+ "Sohag": {
+  "err": "no dual-pol pair"
+ }
+}

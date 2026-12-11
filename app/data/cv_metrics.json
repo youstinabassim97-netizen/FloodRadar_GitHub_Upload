@@ -1,0 +1,27 @@
+{
+ "data": "Sen1Floods11 v1.1 hand-labelled, 128x128 downsample (full split)",
+ "n_train": 140,
+ "n_valid": 29,
+ "n_test": 60,
+ "threshold_dB": -16,
+ "pixel_test_iou_threshold": 0.4395,
+ "pixel_test_iou_logreg_scratch": null,
+ "pixel_test_iou": {
+  "logistic regression (sklearn)": 0.594,
+  "random forest": 0.6181,
+  "gradient boosting": 0.6186,
+  "LightUNet (PyTorch 5-ch SAR)": 0.6357,
+  "Ensemble (LightUNet + HGB)": 0.6368
+ },
+ "best_pixel_model": "Ensemble (LightUNet + HGB)",
+ "best_pixel_f1": 0.7781,
+ "best_pixel_macro_iou": 0.362,
+ "best_pixel_macro_iou_water": 0.37,
+ "unet_test_iou": 0.6357,
+ "unet_test_f1": 0.7773,
+ "cnn_patch_test_acc": 0.767,
+ "cnn_patch_test_auc": 0.807,
+ "random_pixel_split_auc": 0.938,
+ "note_macro": "Full 60-patch official test set. Macro IoU is lower than pooled micro IoU because many patches have small water fractions.",
+ "source": "Sen1Floods11 v1.1 (global benchmark, not Egypt)"
+}

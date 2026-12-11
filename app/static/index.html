@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloodRadar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css?v=8"></head><body>
+<header><h1 class="brand">
+ <span class="logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="frDrop" x1="8" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#2f95a3"/><stop offset="1" stop-color="#2f6188"/></linearGradient></defs><path d="M24 4C24 4 8 20 8 30a16 16 0 0 0 32 0C40 20 24 4 24 4Z" fill="url(#frDrop)"/><path d="M13 33l6-9 4 5 3-4 6 8" stroke="#f5efe8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 36c3-1.5 7-1.5 12 0" stroke="#8fcbd3" stroke-width="2" stroke-linecap="round"/></svg></span>
+ <span class="brandtxt"><span>Flood<span class="accent">Radar</span></span><small>رصد مخاطر السيول</small></span>
+</h1><nav><a href="/" class="on">لوحة التحكم</a><a href="/accuracy">الدقة والحدود</a><a href="/docs">API</a></nav></header>
+<div class="kpistrip">
+ <div class="kpi"><b>291,629</b><span>خلية مرصودة</span><small>دقة 0.01° (~1 كم) · 75 ميزة</small></div>
+ <div class="kpi"><b>72</b><span>حدث سيل تاريخي</span><small>مصر 1923–2024 · 35 موقعاً</small></div>
+ <div class="kpi"><b>0.838 · 0.637</b><span>دقة النماذج (ML · CV)</span><small>AUC مكاني · LightUNet IoU</small></div>
+ <div class="kpi"><b>81.9% · κ=0.646</b><span>تصنيف الأخبار (NLP)</span><small>مراجعة بشرية على 100 عنوان</small></div>
+</div>
+<div class="grid">
+<section class="card">
+<div class="maphead"><h2 style="margin:0">1) خريطة الخطورة (ML)</h2><div class="mapctrls"><label class="opwrap" title="شفافية طبقة الخطورة">شفافية <input id="opRange" type="range" min="0" max="100" value="65"></label><div class="mapmode" id="mapMode"><button data-mode="osm" class="on">خريطة تفاعلية</button> <button data-mode="canvas">خريطة سريعة</button></div></div></div>
+<div class="sub">سيناء · الصحراء الشرقية · ساحل البحر الأحمر · وادي النيل. اضغط على أي نقطة أو حدث أزرق.</div>
+<div class="quicklocs" id="quickLocs">
+ <button data-lat="27.865" data-lon="34.295">شرم الشيخ</button>
+ <button data-lat="28.509" data-lon="34.513">دهب</button>
+ <button data-lat="25.068" data-lon="34.894">مرسى علم</button>
+ <button data-lat="28.359" data-lon="33.077">رأس غارب</button>
+ <button data-lat="29.112" data-lon="32.651">الزعفرانة</button>
+ <button data-lat="31.132" data-lon="33.803">العريش</button>
+ <button data-lat="24.088" data-lon="32.899">أسوان</button>
+ <button data-lat="22.337" data-lon="31.626">أبو سمبل</button>
+</div>
+<div class="mapwrap"><div id="leafletMap" class="lmap"></div><canvas id="map" style="display:none"></canvas></div>
+<div class="legend"><span>أقل</span><div class="bar"></div><span>أعلى</span></div>
+<div id="pt">اضغط على الخريطة أو اختر مدينة لمعرفة درجة الخطورة.</div>
+<div id="fc" class="fcbox" style="display:none"></div>
+<div class="warn">الدرجة نسبية (ترتيب مئوي داخل منطقة الدراسة)، وليست احتمال حدوث سيل في يوم معين. التوقع الجوي طبقة استرشادية تجريبية. لا تعتمد على الخريطة وحدها في قرارات السلامة.</div></section>
+<section class="card"><h2>2) قبل/بعد من الأقمار الصناعية (CV)</h2>
+<div class="filters cvtabs" id="cvTabs">
+ <button class="on" data-tab="sharm">شرم الشيخ (SAR)</button>
+ <button data-tab="abusimbel">أبو سمبل 2024 (NDWI)</button>
+ <button data-tab="marsa">مرسى علم (NDWI)</button>
+ <button data-tab="unet">اختبار LightUNet</button>
+</div>
+<div class="sub" id="cvSub">Sentinel-1 SAR، شرم الشيخ، سيول نوفمبر 2023: قبل (1 نوفمبر) وبعد (13 نوفمبر). الرادار يرى من خلال السحب.</div>
+<a id="cvLink" href="/data/cv/s0_sharm_el_sheikh.png" target="_blank"><img id="cvImg" src="/data/cv/s0_sharm_el_sheikh.png" alt="Satellite flood comparison"></a>
+<div class="stats"><div class="stat"><b id="cvf">-</b><small id="cvfLbl">مساحة مُعلَّمة (حدث)</small></div><div class="stat"><b id="cvc">-</b><small id="cvcLbl">فترة جافة للمقارنة</small></div><div class="stat"><b id="cvr">-</b><small id="cvrLbl">النسبة (مقابل متوسط الفترات الجافة)</small></div></div>
+<div class="warn" id="cvWarn">دليل ضعيف على حدث واحد. أعلى فترة جافة تعطي مساحة قريبة من مساحة السيل، وبإضافة قناع التضاريس (DEM) تصل نسبة الحدث للأقصى إلى 1.2×. لا توجد حدود فيضان مرجعية بمصر.</div></section>
+<section class="card"><h2>3) أخبار السيول (NLP)</h2>
+<div class="newshead"><div class="sub" id="nsub" style="margin:0">تحميل…</div><button class="refreshbtn" id="refreshBtn">تحديث الآن</button></div>
+<div class="trybox"><input id="tryInput" type="text" placeholder="جرّب تصنيف عنوان خبر عربي وربطه بالخريطة…"><button id="tryBtn">تحليل</button></div>
+<div id="tryOut" class="tryout" style="display:none"></div>
+<div class="trybox"><input id="newsSearch" type="text" placeholder="ابحث في الأخبار المحفوظة أو المدن (مثل: سيناء، رأس غارب)…"></div>
+<div class="filters" id="flt"></div><div id="news"></div>
+<div class="warn">التصنيف (حدث/تحذير/تحليل/أخرى) دقته حوالي 82% (Macro-F1: 0.74) على اختبار محجوز من 105 عناوين، ومراجع بشريًا على 100 عنوان (kappa = 0.646). العناوين فقط، والحقوق لأصحابها.</div></section>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js?v=8"></script></body></html>

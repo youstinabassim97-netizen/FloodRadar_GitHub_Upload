@@ -1,0 +1,172 @@
+{
+ "chosen_model": "Sklearn Blend v3 (HGB_terrain + RF_terrain + HGB_all)",
+ "chosen_variant": "clean_v3_72events_worldpop_power24",
+ "fold_auc_mean": 0.839,
+ "fold_auc_sd": 0.052,
+ "fold_pr_auc_mean": 0.68,
+ "whole_grid_auc": 0.8381,
+ "whole_grid_pr_auc": 0.1807,
+ "nested_f1": 0.2619,
+ "best_threshold": 0.625,
+ "best_precision": 0.231,
+ "best_recall": 0.3024,
+ "brier": 0.0391,
+ "base_rate": 0.0233,
+ "n_cells": 291629,
+ "n_pos": 6785,
+ "n_events": 72,
+ "n_places": 35,
+ "n_features": 75,
+ "ablation_hgb": {
+  "with_rain_node_coords_auc": 0.765,
+  "without_auc": 0.829,
+  "shuffled_labels_auc": 0.492,
+  "v3_physical_only_auc": 0.8363,
+  "v3_with_worldpop_auc": 0.8381
+ },
+ "autoencoder": {
+  "recon_r2_unseen_blocks": 0.94,
+  "gain_by_model": {
+   "Logistic regression": 0.0038,
+   "Gradient boosting (HGB)": -0.0107
+  }
+ },
+ "all_models": [
+  {
+   "model": "Sklearn Blend v3 (72 events + WorldPop + 5km)",
+   "variant": "PR-AUC 0.181",
+   "auc": 0.8381,
+   "sd": 0.052
+  },
+  {
+   "model": "Sklearn Blend v3 (Physical Only, no WorldPop)",
+   "variant": "PR-AUC 0.153",
+   "auc": 0.8363,
+   "sd": 0.053
+  },
+  {
+   "model": "XGB_t + HGB_a Blend",
+   "variant": "PR-AUC 0.166",
+   "auc": 0.843,
+   "sd": 0.055
+  },
+  {
+   "model": "XGBoost (terrain)",
+   "variant": "PR-AUC 0.134",
+   "auc": 0.837,
+   "sd": 0.054
+  },
+  {
+   "model": "Sklearn Blend (HGB_t + RF_t + HGB_a)",
+   "variant": "PR-AUC 0.167",
+   "auc": 0.834,
+   "sd": 0.067
+  },
+  {
+   "model": "HGB Shallow (terrain)",
+   "variant": "PR-AUC 0.132",
+   "auc": 0.829,
+   "sd": 0.056
+  },
+  {
+   "model": "Random Forest (terrain)",
+   "variant": "PR-AUC 0.125",
+   "auc": 0.827,
+   "sd": 0.069
+  },
+  {
+   "model": "HGB (all 63 features)",
+   "variant": "PR-AUC 0.152",
+   "auc": 0.794,
+   "sd": 0.079
+  },
+  {
+   "model": "Logistic Regression (terrain)",
+   "variant": "PR-AUC 0.080",
+   "auc": 0.79,
+   "sd": 0.05
+  }
+ ],
+ "feature_importance": {
+  "method": "5-fold 0.5-deg GroupKFold permutation importance (AUC drop) + production RF terrain MDI",
+  "group_permutation_auc_drop": [
+   {
+    "group": "Elevation & 5km Relief (الارتفاع والتضاريس)",
+    "auc_drop_mean": 0.0842,
+    "auc_drop_sd": 0.0511
+   },
+   {
+    "group": "Coast & Boundary Distance (البعد عن الساحل)",
+    "auc_drop_mean": 0.0523,
+    "auc_drop_sd": 0.0206
+   },
+   {
+    "group": "Land Cover (الغطاء الأرضي والعمران)",
+    "auc_drop_mean": 0.016,
+    "auc_drop_sd": 0.0126
+   },
+   {
+    "group": "Slope, Flow & Channels (المجاري والانحدار)",
+    "auc_drop_mean": 0.0155,
+    "auc_drop_sd": 0.0293
+   },
+   {
+    "group": "WorldPop Exposure (الكثافة السكانية 1 كم)",
+    "auc_drop_mean": 0.0124,
+    "auc_drop_sd": 0.0042
+   },
+   {
+    "group": "Soil Texture & Infiltration (التربة والنفاذية)",
+    "auc_drop_mean": 0.0102,
+    "auc_drop_sd": 0.0258
+   },
+   {
+    "group": "Rainfall 1991-2024 (الأمطار التاريخية والحديثة)",
+    "auc_drop_mean": 0.0012,
+    "auc_drop_sd": 0.0101
+   }
+  ],
+  "top_rf_terrain_features": [
+   {
+    "feature": "dist_boundary_km",
+    "importance": 0.1503
+   },
+   {
+    "feature": "elev_min_m",
+    "importance": 0.1153
+   },
+   {
+    "feature": "elev_mean_m",
+    "importance": 0.0856
+   },
+   {
+    "feature": "elev_max_m",
+    "importance": 0.0811
+   },
+   {
+    "feature": "infiltration",
+    "importance": 0.043
+   },
+   {
+    "feature": "elev_slope_interaction",
+    "importance": 0.0405
+   },
+   {
+    "feature": "clay_pct",
+    "importance": 0.0349
+   },
+   {
+    "feature": "bdod_gcm3",
+    "importance": 0.0335
+   },
+   {
+    "feature": "slope_mean_5km",
+    "importance": 0.0313
+   },
+   {
+    "feature": "sand_pct",
+    "importance": 0.0311
+   }
+  ]
+ }
+}

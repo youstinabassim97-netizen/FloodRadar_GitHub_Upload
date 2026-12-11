@@ -1,0 +1,130 @@
+﻿=========================================================
+  FloodRadar — قائمة ملفات الرفع على GitHub (11/12/2026)
+=========================================================
+
+ارفعي الفولدر ده زي ما هو. مفيش أي ملف مؤقت جواه.
+
+---------------------------------------------------------
+  نوتبوكات منفّذة بالكامل (بنتايجها)
+---------------------------------------------------------
+  FloodRadar_1_ML_risk_map.ipynb                2.03 MB
+  FloodRadar_2_NLP_news.ipynb                   0.08 MB
+  FloodRadar_3_CV_sentinel1.ipynb               3.65 MB
+
+---------------------------------------------------------
+  صور وملفات النتايج (notebooks/)
+---------------------------------------------------------
+  cv_augmentation.png                           0.07 MB
+  cv_edges_clahe.png                            1.55 MB
+  cv_kmeans.png                                 1.25 MB
+  cv_method_comparison.csv                      0.00 MB
+  cv_patch_classifiers.png                      0.03 MB
+  cv_unet_feature_maps.png                      0.42 MB
+  cv_unet_vs_rule.png                           1.05 MB
+  feature_map.png                               1.12 MB
+  feature_map_labels_risk.png                   0.66 MB
+  human_check_sample.csv                        0.01 MB
+  news_classifier.joblib                        0.29 MB
+  nlp_classifier_cv.json                        0.00 MB
+  risk_map_colab.png                            0.42 MB
+  risk_model_colab.joblib                       0.00 MB
+  s0_sharm_el_sheikh.png                        0.48 MB
+  s1_summary.json                               0.00 MB
+  text_norm.py                                  0.00 MB
+  unet_s1_flood.pt                              3.16 MB
+
+---------------------------------------------------------
+  ملفات التطبيق (app/)
+---------------------------------------------------------
+  app\main.py                                             0.01 MB
+  app\nlp_rules.py                                        0.01 MB
+  app\__init__.py                                         0.00 MB
+  app\data\cv_metrics.json                                0.00 MB
+  app\data\flood_inventory.csv                            0.01 MB
+  app\data\model_metrics.json                             0.00 MB
+  app\data\news_classifier.joblib                         4.52 MB
+  app\data\nlp_classifier_cv.json                         0.00 MB
+  app\data\risk_grid.npz                                  2.34 MB
+  app\data\risk_model.joblib                             19.90 MB
+  app\data\risk_overlay.png                               0.64 MB
+  app\data\seed_headlines.csv                             0.32 MB
+  app\data\cv\abu_simbel_2024_ndwi.png                    0.99 MB
+  app\data\cv\cv_method_comparison.csv                    0.00 MB
+  app\data\cv\marsa_alam_before_after.png                 0.42 MB
+  app\data\cv\s0_sharm_el_sheikh.png                      0.47 MB
+  app\data\cv\s1_summary.json                             0.00 MB
+  app\data\cv\sen1floods11_unet_demo.png                  0.85 MB
+  app\data\cv\unet_s1_flood.pt                            3.16 MB
+  app\static\accuracy.html                                0.01 MB
+  app\static\app.js                                       0.01 MB
+  app\static\index.html                                   0.01 MB
+  app\static\style.css                                    0.01 MB
+
+---------------------------------------------------------
+  البيانات (data/)  — مطلوبة لإعادة تشغيل النوتبوكات
+---------------------------------------------------------
+  data\arabic_headlines_extracted.csv                     0.33 MB
+  data\data_dictionary.csv                                0.00 MB
+  data\floodradar_cells_v3_clean.csv.gz                  31.21 MB
+  data\flood_inventory_v3_72events.csv                    0.01 MB
+  data\human_check_sample.csv                             0.01 MB
+  data\location_check_sample.csv                          0.02 MB
+  data\nlp_gold_420.csv                                   0.37 MB
+  data\nlp_pool_unlabelled.csv                            1.11 MB
+  data\s11_patches128.npz                                11.08 MB
+  data\s11_patches_meta.csv                               0.01 MB
+  data\raw_v3_extras\egy_ppp_2020_1km_Aggregated_UNadj.tif    1.22 MB
+  data\raw_v3_extras\nasa_power_2021_2024.csv             0.01 MB
+
+---------------------------------------------------------
+  باقي الملفات
+---------------------------------------------------------
+  .dockerignore                                           0.00 MB
+  .env.example                                            0.00 MB
+  .gitignore                                              0.00 MB
+  docker-compose.yml                                      0.00 MB
+  Dockerfile                                              0.00 MB
+  FINAL_REPORT_AR.md                                      0.01 MB
+  README.md                                               0.00 MB
+  README_NOTEBOOKS_AR.txt                                 0.01 MB
+  README_RUN_AR.txt                                       0.00 MB
+  requirements-notebooks.txt                              0.00 MB
+  requirements.txt                                        0.00 MB
+  run_app.bat                                             0.00 MB
+  run_notebooks.bat                                       0.00 MB
+  text_norm.py                                            0.01 MB
+  docs\LICENSES_AND_SELLING.md                            0.00 MB
+  results\FloodRadar_Data_Sources_and_Links_AR_EN.pdf     0.35 MB
+  results\FloodRadar_Performance_Summary.png              0.18 MB
+  results\FloodRadar_Results_Comparison_AR_EN.pdf         0.21 MB
+  results\PRESENTATION_SUMMARY_AR.md                      0.01 MB
+  results\s1_dualpol_validation.json                      0.00 MB
+  results\s1_egypt_dem_unet_comparison.json               0.00 MB
+  results\s1_flood_vs_control.png                         0.03 MB
+  results\s1_sharm_mask.png                               0.40 MB
+  results\s1_validation_set.json                          0.00 MB
+  scripts\18_s1_sigma0.py                                 0.01 MB
+  scripts\build_risk_assets.py                            0.01 MB
+  scripts\evaluate_human_check.py                         0.00 MB
+  scripts\evaluate_location_check.py                      0.00 MB
+  scripts\run_notebooks.py                                0.00 MB
+  ingest\base.py                                          0.00 MB
+  ingest\gdelt.py                                         0.00 MB
+  ingest\rss.py                                           0.00 MB
+  ingest\social.py                                        0.00 MB
+  ingest\__init__.py                                      0.00 MB
+  tests\test_app.py                                       0.00 MB
+
+=========================================================
+  ما ترفعيهوش خالص
+=========================================================
+  .venv/                  (بيئة بايثون — كبيرة وخاصة بالجهاز)
+  __pycache__/            (ملفات بايثون مؤقتة)
+  .ipynb_checkpoints/     (نسخ Jupyter التلقائية)
+  *.bak-*                 (نسخ احتياطية قديمة من النوتبوكات)
+  FloodRadar_3_CV_sentinel1_FAILED.ipynb
+  export_for_app/         (مخرجات وسيطة)
+
+ملاحظة: لو حجم الريبو تقل، ممكن تستثني data/raw_v3_extras/
+
+الإجمالي: 96.6 MB

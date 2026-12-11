@@ -1,0 +1,121 @@
+[
+ {
+  "speckle": "median3",
+  "method": "M1 rule (baseline)",
+  "event_pct": 3.344,
+  "control_mean": 0.889,
+  "control_max": 3.048,
+  "n_controls": 4,
+  "ratio_vs_max_control": 1.1,
+  "ratio_vs_mean_control": 3.8,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 3.344,
+   "Sharm El Sheikh_control_2023-08-14": 0.173,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 3.048,
+   "Marsa Alam_control_2023-08-14": 0.336
+  }
+ },
+ {
+  "speckle": "median3+DEM",
+  "method": "M1 + DEM low-terrain mask",
+  "event_pct": 3.695,
+  "control_mean": 0.957,
+  "control_max": 3.093,
+  "n_controls": 4,
+  "ratio_vs_max_control": 1.2,
+  "ratio_vs_mean_control": 3.9,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 3.695,
+   "Sharm El Sheikh_control_2023-08-14": 0.097,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 3.093,
+   "Marsa Alam_control_2023-08-14": 0.638
+  }
+ },
+ {
+  "speckle": "median3+DEM",
+  "method": "M1 + DEM + VH dual-pol",
+  "event_pct": 0.472,
+  "control_mean": 0.44,
+  "control_max": 1.405,
+  "n_controls": 4,
+  "ratio_vs_max_control": 0.3,
+  "ratio_vs_mean_control": 1.1,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 0.472,
+   "Sharm El Sheikh_control_2023-08-14": 0.065,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 1.405,
+   "Marsa Alam_control_2023-08-14": 0.289
+  }
+ },
+ {
+  "speckle": "median3+DEM",
+  "method": "M1 + channel-corridor mask",
+  "event_pct": 3.731,
+  "control_mean": 0.976,
+  "control_max": 3.167,
+  "n_controls": 4,
+  "ratio_vs_max_control": 1.2,
+  "ratio_vs_mean_control": 3.8,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 3.731,
+   "Sharm El Sheikh_control_2023-08-14": 0.097,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 3.167,
+   "Marsa Alam_control_2023-08-14": 0.638
+  }
+ },
+ {
+  "speckle": "median3",
+  "method": "LightUNet new-water",
+  "event_pct": 0.64,
+  "control_mean": 0.231,
+  "control_max": 0.876,
+  "n_controls": 4,
+  "ratio_vs_max_control": 0.7,
+  "ratio_vs_mean_control": 2.8,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 0.64,
+   "Sharm El Sheikh_control_2023-08-14": 0.0,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 0.876,
+   "Marsa Alam_control_2023-08-14": 0.047
+  }
+ },
+ {
+  "speckle": "median3+DEM",
+  "method": "LightUNet new-water + DEM",
+  "event_pct": 0.622,
+  "control_mean": 0.229,
+  "control_max": 0.867,
+  "n_controls": 4,
+  "ratio_vs_max_control": 0.7,
+  "ratio_vs_mean_control": 2.7,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 0.622,
+   "Sharm El Sheikh_control_2023-08-14": 0.0,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 0.867,
+   "Marsa Alam_control_2023-08-14": 0.047
+  }
+ },
+ {
+  "speckle": "median3+DEM",
+  "method": "LightUNet + M1 consensus + DEM",
+  "event_pct": 4.126,
+  "control_mean": 1.076,
+  "control_max": 3.511,
+  "n_controls": 4,
+  "ratio_vs_max_control": 1.2,
+  "ratio_vs_mean_control": 3.8,
+  "per_site": {
+   "Sharm El Sheikh_event_2023-11-11": 4.126,
+   "Sharm El Sheikh_control_2023-08-14": 0.103,
+   "Sharm El Sheikh_control_2023-08-30": 0.0,
+   "Sharm El Sheikh_control_2023-09-12": 3.511,
+   "Marsa Alam_control_2023-08-14": 0.69
+  }
+ }
+]

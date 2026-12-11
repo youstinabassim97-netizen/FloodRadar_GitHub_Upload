@@ -1,0 +1,64 @@
+{
+ "Hurghada": {
+  "event_date": "2016-10-29",
+  "lag_days": 0,
+  "pre": "2016-10-17T15:47:27",
+  "post": "2016-10-29T15:47:27",
+  "water_px": 676,
+  "pct_of_land": 0.059,
+  "water_hand_lt5_pct": 100.0,
+  "base_hand_lt5_pct": 95.6,
+  "water_near_channel_pct": 100.0,
+  "base_near_channel_pct": 94.0,
+  "pre_id": "S1A_IW_GRDH_1SDV_20161017T154712_20161017T154741_013532_015A6C",
+  "post_id": "S1A_IW_GRDH_1SDV_20161029T154713_20161029T154742_013707_015FCD"
+ },
+ "Ain Sokhna": {
+  "err": "empty read"
+ },
+ "Nakhl": {
+  "err": "empty read"
+ },
+ "Ras Gharib": {
+  "event_date": "2016-10-29",
+  "lag_days": 0,
+  "pre": "2016-10-23T15:47:12",
+  "post": "2016-10-29T15:47:54",
+  "water_px": 89885,
+  "pct_of_land": 8.347,
+  "water_hand_lt5_pct": 83.3,
+  "base_hand_lt5_pct": 83.7,
+  "water_near_channel_pct": 58.6,
+  "base_near_channel_pct": 63.6,
+  "pre_id": "S1B_IW_GRDH_1SDV_20161023T154700_20161023T154725_002636_004742",
+  "post_id": "S1A_IW_GRDH_1SDV_20161029T154742_20161029T154807_013707_015FCD"
+ },
+ "Sohag": {
+  "event_date": "2016-10-30",
+  "lag_days": 0,
+  "pre": "2016-10-18T03:53:28",
+  "post": "2016-10-30T03:53:28",
+  "water_px": 3128,
+  "pct_of_land": 1.524,
+  "water_hand_lt5_pct": 20.9,
+  "base_hand_lt5_pct": 25.6,
+  "water_near_channel_pct": 29.3,
+  "base_near_channel_pct": 40.0,
+  "pre_id": "S1A_IW_GRDH_1SSV_20161018T035313_20161018T035344_013539_015AB1",
+  "post_id": "S1A_IW_GRDH_1SSV_20161030T035313_20161030T035344_013714_016007"
+ },
+ "Marsa Alam": {
+  "event_date": "2019-10-24",
+  "lag_days": 2,
+  "pre": "2019-10-14T15:47:15",
+  "post": "2019-10-26T15:47:15",
+  "water_px": 40,
+  "pct_of_land": 0.003,
+  "water_hand_lt5_pct": 100.0,
+  "base_hand_lt5_pct": 92.7,
+  "water_near_channel_pct": 100.0,
+  "base_near_channel_pct": 77.5,
+  "pre_id": "S1A_IW_GRDH_1SDV_20191014T154701_20191014T154730_029457_0359DE",
+  "post_id": "S1A_IW_GRDH_1SDV_20191026T154701_20191026T154730_029632_035FDD"
+ }
+}

@@ -1,0 +1,73 @@
+event_id,date,place,area,lat,lon,deaths,source
+EV001,1923-12-10,Aswan,Aswan,24.091071,32.897306,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV002,1942-01-01,Qena,Qena,26.2408267,32.9084243,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV003,1942-01-01,Safaga,Safaga,26.7633325,33.9383817,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV004,1947-03-18,Arish,El-Arish,31.123641,33.7983521,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV005,1975-02-01,Arish,El-Arish,31.123641,33.7983521,17,DPRI 2015 Table 1; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV006,1975-02-01,Asyut,Asyut,27.1832822,31.1853836,17,DPRI 2015 Table 1; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV007,1975-02-01,Sohag,Sohag,26.7624629,32.0909936,17,DPRI 2015 Table 1; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV008,1979-05-01,Aswan,Aswan,24.091071,32.897306,23,DPRI 2015 Table 1
+EV009,1979-05-01,Kom Ombo,Kom Ombo,24.4762478,32.9495225,23,DPRI 2015 Table 1
+EV010,1979-05-01,Edfu,Edfu,24.980278,32.8747219,23,DPRI 2015 Table 1
+EV011,1979-10-01,Marsa Alam,Marsa Alam,25.069992,34.893817,23,DPRI 2015 Table 1
+EV012,1979-10-01,El Quseir,El-Quseir,26.104836,34.279764,23,DPRI 2015 Table 1
+EV013,1985-01-01,Qena,Qena (Khuzam barrage),26.2408267,32.9084243,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV014,1987-10-01,Nuweiba,Wadi Nuweiba,29.035,34.661667,1,DPRI 2015 Table 1; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV015,1987-10-01,Sharm El Sheikh,Sharm El-Sheikh road,27.8644422,34.295447,1,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV016,1988-01-01,Wadi Sudr,Wadi Sudr,29.6119327,32.7428322,5,DPRI 2015 Table 1
+EV017,1990-10-01,Wadi Alam,Wadi Alam / Marsa Alam,24.9317762,34.9163663,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV018,1994-11-02,Asyut,Asyut / Deranka,27.1832822,31.1853836,600,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV019,1994-11-02,Sohag,Sohag,26.7624629,32.0909936,600,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV020,1994-11-02,Aswan,Aswan,24.091071,32.897306,600,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV021,1994-11-02,Suez,Suez,29.974498,32.537086,600,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV022,1994-11-02,Qena,Qena,26.2408267,32.9084243,600,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV023,1996-11-13,Qena,Qena villages,26.2408267,32.9084243,23,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV024,1996-11-13,Kom Ombo,Kom Ombo / Daraw,24.4762478,32.9495225,23,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV025,1996-11-13,Luxor,Luxor / Qurna,25.702096,32.647186,23,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV026,1996-11-13,Hurghada,Hurghada,27.222556,33.8307062,23,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV027,1997-05-01,Safaga,Safaga,26.7633325,33.9383817,200,DPRI 2015 Table 1
+EV028,1997-05-01,El Quseir,El-Quseir,26.104836,34.279764,200,DPRI 2015 Table 1
+EV029,2000-10-01,El Quseir,Red Sea coast Suez-Halayeb,26.104836,34.279764,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV030,2000-10-01,Halayeb,Halayeb,22.1656458,36.6730745,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV031,2002-03-09,Hurghada,Hurghada region,27.222556,33.8307062,4,DFO Global Flood Records v0.9.0
+EV032,2002-11-01,Saint Catherine,St Catherine / Wadi Watir,28.5675077,33.9535607,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV033,2002-11-01,Nuweiba,Wadi Watir road,29.035,34.661667,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV035,2010-01-18,Arish,El-Arish,31.123641,33.7983521,12,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV036,2010-01-18,Nuweiba,Nuweiba / Aqaba coast,29.035,34.661667,12,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV037,2010-01-18,Aswan,Aswan,24.091071,32.897306,12,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV038,2010-01-18,Hurghada,Hurghada,27.222556,33.8307062,12,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV039,2010-01-18,Ras Sudr,Ras Sudr,29.5960708,32.7292843,1,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV040,2010-01-18,Ismailia,Ismailia,30.6043775,32.2770825,12,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV041,2013-01-28,Qena,Qena,26.2408267,32.9084243,0,Qena flood case study 2013 (ResearchGate 260341482)
+EV043,2013-12-01,Ras Sudr,Ras Sudr / Abu Zenima,29.5960708,32.7292843,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV044,2014-03-01,Taba,Taba,29.492821,34.892366,0,DPRI 2015 Table 1
+EV045,2014-05-01,Kom Ombo,Kom Ombo,24.4762478,32.9495225,0,DPRI 2015 Table 1
+EV046,2015-02-01,Saint Catherine,Sinai / Red Sea region,28.5675077,33.9535607,0,DPRI 2015 Table 1
+EV047,2015-02-01,Ras Gharib,Red Sea region,28.359444,33.077778,0,DPRI 2015 Table 1
+EV048,2016-10-29,Ras Gharib,Ras Gharib,28.359444,33.077778,26,FloodList 29 Oct 2016; Ahram Online 29 Oct 2016
+EV049,2016-10-29,Sohag,Sohag,26.7624629,32.0909936,26,FloodList 29 Oct 2016; Ahram Online 29 Oct 2016
+EV050,2016-10-29,Hurghada,Hurghada,27.222556,33.8307062,26,FloodList 29 Oct 2016; Ahram Online 29 Oct 2016
+EV051,2018-04-24,Asyut,Asyut,27.1832822,31.1853836,12,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV052,2018-04-24,Ain Sokhna,Ain Sokhna / Suez,29.6396099,32.3057406,12,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV053,2019-10-24,Marsa Alam,Marsa Alam / Wadi Abu Ghusun,25.069992,34.893817,20,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV054,2020-03-12,Nakhl,Nakhl / central Sinai,29.9114539,33.7459874,20,DFO Global Flood Records v0.9.0; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV055,2021-11-11,Aswan,Aswan,24.091071,32.897306,3,GLIDE FL-2021-000190-EGY; HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV056,2023-11-08,Marsa Alam,Marsa Alam / Sheikh El-Shazly,25.069992,34.893817,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV057,2023-11-11,Sharm El Sheikh,Sharm El Sheikh,27.8644422,34.295447,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV058,2023-11-11,Dahab,Dahab,28.4963633,34.5145652,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV059,2023-11-11,Safaga,Safaga,26.7633325,33.9383817,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV060,2023-11-11,Shalateen,Shalateen,23.1061832,35.5639423,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV061,2024-08-01,Aswan,Aswan,24.091071,32.897306,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV062,2024-08-01,Shalateen,Shalateen,23.1061832,35.5639423,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV063,2024-08-01,Abu Simbel,Abu Simbel,22.3371195,31.6257973,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV064,2024-08-01,Halayeb,Halayeb,22.1656458,36.6730745,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973)
+EV065,2014-05-08,Zaafarana,Zaafarana / Cairo-Sokhna road,29.112,32.651,0,AllAfrica / Aswat Masriya 8 May 2014
+EV066,2014-05-08,El Tor,El-Qaa Plain / El Tor,28.2417,33.6222,0,IWA / Hydrological survey May 2014
+EV067,2015-10-25,El Tor,El Tor (99 mm/24h storm),28.2417,33.6222,0,Al Jazeera / Al Arabiya 25 Oct 2015
+EV068,2016-10-29,Zaafarana,Zaafarana / Wadi Hawashyia,29.112,32.651,0,ReliefWeb / ACWA ESIA Oct 2016 floods
+EV069,2016-10-29,Wadi Feiran,Wadi Feiran / South Sinai,28.716,33.617,0,MDPI / Natural Hazards Oct 2016 floods
+EV070,2018-04-25,El Shorouk,El Shorouk / New Cairo East,30.145,31.628,0,Egypt Today / FloodList 24-25 Apr 2018
+EV071,2019-10-22,10th of Ramadan,10th of Ramadan City,30.299,31.741,1,FloodList 22-23 Oct 2019
+EV072,2019-10-23,Port Said,Port Said,31.2653,32.3019,0,The New Arab / VOA News 23-24 Oct 2019
+EV073,2020-03-12,Ismailia,Ismailia (Dragon Storm),30.6044,32.2771,0,Al Jazeera / ReliefWeb 12-14 Mar 2020
+EV074,2024-08-01,Ras Banas,Ras Banas / Southern Red Sea,23.94,35.48,0,HCSR timeline 2024 (hcsr-eg.org/posts/10973); Egypt Independent Aug 2024

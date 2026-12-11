@@ -1,0 +1,83 @@
+{
+ "n_gold": 420,
+ "n_train": 315,
+ "n_test": 105,
+ "annotator": "single annotator (AI agent), no human check yet",
+ "machine_labels_used": false,
+ "chosen": "TF-IDF + Logistic regression",
+ "rows": [
+  {
+   "method": "TF-IDF + Linear SVM (outlet name removed)",
+   "cv_acc": 0.774,
+   "cv_macroF1": 0.665
+  },
+  {
+   "method": "TF-IDF + Logistic regression (outlet name removed)",
+   "cv_acc": 0.768,
+   "cv_macroF1": 0.66
+  },
+  {
+   "method": "TF-IDF + Linear SVM (outlet name kept)",
+   "cv_acc": 0.76,
+   "cv_macroF1": 0.645
+  },
+  {
+   "method": "TF-IDF + Logistic regression (outlet name kept)",
+   "cv_acc": 0.758,
+   "cv_macroF1": 0.639
+  },
+  {
+   "method": "TF-IDF + Complement NB (outlet name removed)",
+   "cv_acc": 0.751,
+   "cv_macroF1": 0.611
+  },
+  {
+   "method": "TF-IDF + Complement NB (outlet name kept)",
+   "cv_acc": 0.732,
+   "cv_macroF1": 0.568
+  },
+  {
+   "method": "TF-IDF + Random forest (outlet name removed)",
+   "cv_acc": 0.741,
+   "cv_macroF1": 0.561
+  },
+  {
+   "method": "TF-IDF + Random forest (outlet name kept)",
+   "cv_acc": 0.725,
+   "cv_macroF1": 0.551
+  },
+  {
+   "method": "Rules (keyword dictionary)",
+   "cv_acc": 0.47,
+   "cv_macroF1": 0.444
+  }
+ ],
+ "test": [
+  {
+   "model": "Rules (keyword dictionary)",
+   "test_acc": 0.533,
+   "acc_95ci": [
+    0.429,
+    0.629
+   ],
+   "test_macroF1": 0.489,
+   "f1_95ci": [
+    0.372,
+    0.586
+   ]
+  },
+  {
+   "model": "TF-IDF + Logistic regression",
+   "test_acc": 0.733,
+   "acc_95ci": [
+    0.648,
+    0.81
+   ],
+   "test_macroF1": 0.646,
+   "f1_95ci": [
+    0.519,
+    0.761
+   ]
+  }
+ ]
+}
